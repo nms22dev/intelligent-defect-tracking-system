@@ -5,7 +5,8 @@
 
 -- 1. USERS
 CREATE TABLE users (
-    user_id UUID PRIMARY KEY,
+    user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
     name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
@@ -16,7 +17,8 @@ CREATE TABLE users (
 
 -- 2. PROJECTS
 CREATE TABLE projects (
-    project_id UUID PRIMARY KEY,
+    project_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
     project_name VARCHAR(150) NOT NULL,
     description TEXT,
     created_by UUID NOT NULL,
@@ -38,7 +40,7 @@ CREATE TABLE project_members (
 
 -- 4. ISSUES
 CREATE TABLE issues (
-    issue_id UUID PRIMARY KEY,
+    issue_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     project_id UUID NOT NULL,
     title VARCHAR(255) NOT NULL,
     description TEXT,
@@ -75,7 +77,7 @@ CREATE TABLE comments (
 
 -- 6. ISSUE HISTORY
 CREATE TABLE issue_history (
-    history_id UUID PRIMARY KEY,
+    history_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     issue_id UUID NOT NULL,
     changed_by UUID NOT NULL,
     field_changed VARCHAR(100) NOT NULL,
